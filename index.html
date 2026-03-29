@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#8B5000">
+  <title>MagiPuntos ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── SCREEN: SELECCIÓN ─────────────────────────────────────── -->
+<div id="screen-select" class="screen active">
+  <div class="logo-header">
+    <span class="logo-icon">✨</span>
+    MagiPuntos
+  </div>
+  <div class="select-content">
+    <h2>Elige tu nivel</h2>
+    <div class="difficulty-cards">
+      <button class="diff-card diff-easy" data-diff="facil">
+        <span class="diff-emoji">🌟</span>
+        <span class="diff-name">Fácil</span>
+        <span class="diff-age">6–7 años</span>
+        <span class="diff-dots">10–20 puntos</span>
+      </button>
+      <button class="diff-card diff-medium" data-diff="medio">
+        <span class="diff-emoji">🚀</span>
+        <span class="diff-name">Medio</span>
+        <span class="diff-age">7–9 años</span>
+        <span class="diff-dots">20–40 puntos</span>
+      </button>
+      <button class="diff-card diff-hard" data-diff="dificil">
+        <span class="diff-emoji">🐉</span>
+        <span class="diff-name">Difícil</span>
+        <span class="diff-age">9–12 años</span>
+        <span class="diff-dots">40–60 puntos</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN: JUEGO ─────────────────────────────────────────── -->
+<div id="screen-game" class="screen">
+  <!-- Header -->
+  <div class="game-header">
+    <div class="game-logo">
+      <span>✨</span>
+      <span>MagiPuntos</span>
+    </div>
+    <div class="level-pill" id="level-name">Fácil — ⭐ Estrella</div>
+    <div class="stars-display" id="stars-display">
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+    </div>
+  </div>
+
+  <!-- Game area: sidebar + canvas -->
+  <div class="game-area">
+    <div class="sidebar">
+      <div class="sidebar-label">Nivel</div>
+      <button class="sidebar-btn active" data-diff="facil">
+        <span>🌟</span>
+        <span>Fácil</span>
+      </button>
+      <button class="sidebar-btn" data-diff="medio">
+        <span>🚀</span>
+        <span>Medio</span>
+      </button>
+      <button class="sidebar-btn" data-diff="dificil">
+        <span>🐉</span>
+        <span>Difícil</span>
+      </button>
+    </div>
+    <div class="canvas-container">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="game-footer">
+    <button class="footer-btn btn-erase" id="btn-erase">
+      <span>↩️</span>
+      <span>Borrar</span>
+    </button>
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">Progreso: 0 puntos</div>
+    </div>
+    <button class="footer-btn btn-hint" id="btn-hint">
+      <span>💡</span>
+      <span>Pista</span>
+    </button>
+  </div>
+</div>
+
+<!-- ── SCREEN: CELEBRACIÓN ───────────────────────────────────── -->
+<div id="screen-celebration" class="screen">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="celebration-card">
+    <div class="celebration-title">¡Lo lograste! 🎉</div>
+    <div class="stars-rating">
+      <span class="star-big">★</span>
+      <span class="star-big">★</span>
+      <span class="star-big">★</span>
+    </div>
+    <div class="completion-preview" id="completion-preview"></div>
+    <div class="celebration-score" id="celebration-score">¡Conectaste todos los puntos!</div>
+    <div class="celebration-buttons">
+      <button class="btn-primary" id="btn-next">Siguiente ➡</button>
+      <button class="btn-secondary" id="btn-replay">Repetir 🔄</button>
+      <button class="btn-secondary" id="btn-menu">Menú 🏠</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/levels.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

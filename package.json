@@ -1,0 +1,11 @@
+{
+  "name": "magipuntos",
+  "version": "1.0.0",
+  "description": "MagiPuntos - Juego de unir puntos para niños",
+  "scripts": {
+    "test": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.42.0"
+  }
+}
