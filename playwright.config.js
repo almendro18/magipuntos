@@ -1,10 +1,10 @@
-import { defineConfig, devices } from '@playwright/test';
+const { defineConfig, devices } = require('@playwright/test');
 
-export default defineConfig({
+module.exports = defineConfig({
   testDir: './tests',
   timeout: 30000,
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:4545',
     screenshot: 'only-on-failure',
   },
   projects: [
@@ -12,8 +12,9 @@ export default defineConfig({
     { name: 'Mobile Chrome', use: { ...devices['Pixel 5'] } },
   ],
   webServer: {
-    command: 'npx serve . -p 3000 -s',
-    port: 3000,
+    command: 'npx serve . -p 4545 --no-clipboard',
+    port: 4545,
     reuseExistingServer: !process.env.CI,
+    timeout: 10000,
   },
 });
